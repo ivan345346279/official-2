@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Промокод система</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            border-color: #6e8efb;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .success {
+            background-color: #e6f7ee;
+            color: #2ecc71;
+            display: block;
+        }
+        
+        .error {
+            background-color: #fee;
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .link-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #6e8efb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .link-button:hover {
+            background-color: #5a7ce2;
+        }
+        
+        .hint {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Активация промокода</h1>
+        <p class="description">Введите ваш промокод ниже, чтобы получить доступ к эксклюзивному контенту.</p>
+        
+        <div class="input-group">
+            <input type="text" id="promoCode" placeholder="Введите промокод" autocomplete="off">
+        </div>
+        
+        <button onclick="checkPromoCode()">Активировать промокод</button>
+        
+        <div id="result" class="result"></div>
+        
+        <p class="hint">Подсказка: попробуйте ввести промокод</p>
+    </div>
+
+    <script>
+        function checkPromoCode() {
+            const promoCode = document.getElementById('promoCode').value;
+            const resultDiv = document.getElementById('result');
+            
+            // Очищаем предыдущие классы
+            resultDiv.className = 'result';
+            
+            // Проверяем промокод (здесь можно добавить любые промокоды)
+            if (promoCode.toUpperCase() === 'SAFFYAE') {
+                resultDiv.innerHTML = `
+                    <p>Промокод активирован успешно!</p>
+                    <p>Ваша ссылка:</p>
+                    <a href="https://www.adobe.com/creativecloud.html" class="link-button" target="_blank">Перейти к эксклюзивному контенту</a>
+                `;
+                resultDiv.classList.add('success');
+            } else if (promoCode.trim() === '') {
+                resultDiv.innerHTML = '<p>Пожалуйста, введите промокод</p>';
+                resultDiv.classList.add('error');
+            } else {
+                resultDiv.innerHTML = '<p>Неверный промокод. Попробуйте еще раз.</p>';
+                resultDiv.classList.add('error');
+            }
+        }
+        
+        // Добавляем обработчик события для клавиши Enter
+        document.getElementById('promoCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPromoCode();
+            }
+        });
+    </script>
+</body>
+</html>
